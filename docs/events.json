@@ -1,0 +1,48 @@
+[
+  {
+    "stage": "Prepare problem",
+    "detail": {
+      "candidates": 4
+    },
+    "elapsed_ms": 0.221
+  },
+  {
+    "stage": "Run setter samples",
+    "detail": {
+      "cases": 6,
+      "candidate_evaluations": 24
+    },
+    "elapsed_ms": 0.419
+  },
+  {
+    "stage": "Run targeted tests",
+    "detail": {
+      "cases": 6,
+      "candidate_evaluations": 24
+    },
+    "elapsed_ms": 0.547
+  },
+  {
+    "stage": "Run seeded random baseline",
+    "detail": {
+      "cases": 6,
+      "candidate_evaluations": 24
+    },
+    "elapsed_ms": 0.665
+  },
+  {
+    "stage": "Reduce counterexamples",
+    "detail": {
+      "cases": 4,
+      "reduction_probes": 27
+    },
+    "elapsed_ms": 0.808
+  },
+  {
+    "stage": "Export verified test suite",
+    "detail": {
+      "tests": 12
+    },
+    "elapsed_ms": 3.179
+  }
+]

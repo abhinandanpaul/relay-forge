@@ -29,7 +29,15 @@ Optional AI test design uses an **external Relay router**. This repository ships
 
 The bundled benchmark uses four authored wrong solutions for maximum non-empty subarray sum. The table and seed-level data come from [the benchmark export](docs/benchmark.json). The [replay report](docs/report.json) also records all per-input verdicts and counterexamples.
 
-<!-- BENCHMARK -->
+The random comparison uses 100 seeds at the same test budget as the targeted suite.
+
+| Suite | Mean tests | Mean candidates caught |
+|---|---:|---:|
+| Setter samples | 6 | 1 / 4 |
+| Seeded random | 6 | 3.35 / 4 |
+| Authored targeted | 6 | 4 / 4 |
+
+In the recorded run, expanding the setter suite from 6 to 12 tests raised detection from 1/4 to 4/4.
 
 Use `python -m record_replay` to execute and export a new run. Use `python -m record_replay --render-only` to regenerate the page from the exported files. The site runs no solution code and makes no model requests. This benchmark covers one problem and four known wrong candidates. It does not establish accuracy across other problems or compare single-model and multi-model inference.
 

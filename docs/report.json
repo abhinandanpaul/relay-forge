@@ -1,0 +1,825 @@
+{
+  "format": "relay-forge/1",
+  "domain": {
+    "min_n": 1,
+    "max_n": 10000,
+    "min_value": -1000,
+    "max_value": 1000
+  },
+  "seed": 42,
+  "groups": {
+    "samples": {
+      "tests": 6,
+      "detected": [
+        "Ignores final element"
+      ],
+      "candidates": 4
+    },
+    "targeted": {
+      "tests": 6,
+      "detected": [
+        "Empty allowed",
+        "Sum of positives",
+        "Ignores final element",
+        "Prefixes only"
+      ],
+      "candidates": 4
+    },
+    "random": {
+      "tests": 6,
+      "detected": [
+        "Empty allowed",
+        "Sum of positives",
+        "Ignores final element",
+        "Prefixes only"
+      ],
+      "candidates": 4
+    },
+    "stress": {
+      "tests": 0,
+      "detected": [],
+      "candidates": 4
+    }
+  },
+  "candidates": [
+    "Empty allowed",
+    "Sum of positives",
+    "Ignores final element",
+    "Prefixes only"
+  ],
+  "cases": [
+    {
+      "group": "samples",
+      "input": [
+        1,
+        2,
+        3
+      ],
+      "intent": "Existing test.",
+      "reference": {
+        "status": "ok",
+        "output": "6"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "6",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "6",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "6",
+          "verdict": "pass"
+        }
+      },
+      "id": "T01"
+    },
+    {
+      "group": "samples",
+      "input": [
+        3,
+        -2,
+        -1
+      ],
+      "intent": "Existing test.",
+      "reference": {
+        "status": "ok",
+        "output": "3"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "pass"
+        }
+      },
+      "id": "T02"
+    },
+    {
+      "group": "samples",
+      "input": [
+        0
+      ],
+      "intent": "Existing test.",
+      "reference": {
+        "status": "ok",
+        "output": "0"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "pass"
+        }
+      },
+      "id": "T03"
+    },
+    {
+      "group": "samples",
+      "input": [
+        4
+      ],
+      "intent": "Existing test.",
+      "reference": {
+        "status": "ok",
+        "output": "4"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "4",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "4",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "4",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "4",
+          "verdict": "pass"
+        }
+      },
+      "id": "T04"
+    },
+    {
+      "group": "samples",
+      "input": [
+        1,
+        0,
+        1
+      ],
+      "intent": "Existing test.",
+      "reference": {
+        "status": "ok",
+        "output": "2"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "2",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "2",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "1",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "2",
+          "verdict": "pass"
+        }
+      },
+      "id": "T05"
+    },
+    {
+      "group": "samples",
+      "input": [
+        5,
+        1
+      ],
+      "intent": "Existing test.",
+      "reference": {
+        "status": "ok",
+        "output": "6"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "6",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "6",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "5",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "6",
+          "verdict": "pass"
+        }
+      },
+      "id": "T06"
+    },
+    {
+      "group": "targeted",
+      "input": [
+        -4,
+        -2,
+        -9
+      ],
+      "intent": "All values are negative, so an empty answer is invalid.",
+      "reference": {
+        "status": "ok",
+        "output": "-2"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "wrong answer"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "-2",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "-2",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "-4",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T07"
+    },
+    {
+      "group": "targeted",
+      "input": [
+        3,
+        -7,
+        4
+      ],
+      "intent": "Positive values separated by a costly valley cannot be added together.",
+      "reference": {
+        "status": "ok",
+        "output": "4"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "4",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "7",
+          "verdict": "wrong answer"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T08"
+    },
+    {
+      "group": "targeted",
+      "input": [
+        -2,
+        5
+      ],
+      "intent": "The best subarray starts after index zero and includes the final element.",
+      "reference": {
+        "status": "ok",
+        "output": "5"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "5",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "5",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "-2",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "3",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T09"
+    },
+    {
+      "group": "targeted",
+      "input": [
+        -1000
+      ],
+      "intent": "Minimum length with minimum values.",
+      "reference": {
+        "status": "ok",
+        "output": "-1000"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "wrong answer"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "-1000",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "-1000",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "-1000",
+          "verdict": "pass"
+        }
+      },
+      "id": "T10"
+    },
+    {
+      "group": "targeted",
+      "input": [
+        1000
+      ],
+      "intent": "Minimum length with maximum values.",
+      "reference": {
+        "status": "ok",
+        "output": "1000"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "1000",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "1000",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "1000",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "1000",
+          "verdict": "pass"
+        }
+      },
+      "id": "T11"
+    },
+    {
+      "group": "targeted",
+      "input": [
+        -1000,
+        1000,
+        -1000,
+        1000,
+        -1000
+      ],
+      "intent": "Alternating numeric extremes.",
+      "reference": {
+        "status": "ok",
+        "output": "1000"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "1000",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "2000",
+          "verdict": "wrong answer"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "1000",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T12"
+    },
+    {
+      "group": "random",
+      "input": [
+        -772,
+        -949,
+        518,
+        -437,
+        -499,
+        -543,
+        -715,
+        508,
+        -791,
+        385,
+        516
+      ],
+      "intent": "Uniform random baseline, seed 42.",
+      "reference": {
+        "status": "ok",
+        "output": "901"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "901",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "1927",
+          "verdict": "wrong answer"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "518",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "-772",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T13"
+    },
+    {
+      "group": "random",
+      "input": [
+        -822,
+        209,
+        -136,
+        -935,
+        -939,
+        -809,
+        -553,
+        -524,
+        34
+      ],
+      "intent": "Uniform random baseline, seed 42.",
+      "reference": {
+        "status": "ok",
+        "output": "209"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "209",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "243",
+          "verdict": "wrong answer"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "209",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "-613",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T14"
+    },
+    {
+      "group": "random",
+      "input": [
+        -946,
+        149,
+        -593,
+        466,
+        330,
+        436,
+        116,
+        -141,
+        -549,
+        -81
+      ],
+      "intent": "Uniform random baseline, seed 42.",
+      "reference": {
+        "status": "ok",
+        "output": "1348"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "1348",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "1497",
+          "verdict": "wrong answer"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "1348",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "-42",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T15"
+    },
+    {
+      "group": "random",
+      "input": [
+        -431,
+        657,
+        780,
+        -987,
+        554,
+        650,
+        -674,
+        429,
+        -135,
+        -304
+      ],
+      "intent": "Uniform random baseline, seed 42.",
+      "reference": {
+        "status": "ok",
+        "output": "1654"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "1654",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "3070",
+          "verdict": "wrong answer"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "1654",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "1223",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T16"
+    },
+    {
+      "group": "random",
+      "input": [
+        -682,
+        -560,
+        960,
+        563,
+        -311
+      ],
+      "intent": "Uniform random baseline, seed 42.",
+      "reference": {
+        "status": "ok",
+        "output": "1523"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "1523",
+          "verdict": "pass"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "1523",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "1523",
+          "verdict": "pass"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "281",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T17"
+    },
+    {
+      "group": "random",
+      "input": [
+        -811,
+        -222
+      ],
+      "intent": "Uniform random baseline, seed 42.",
+      "reference": {
+        "status": "ok",
+        "output": "-222"
+      },
+      "candidates": {
+        "Empty allowed": {
+          "status": "ok",
+          "output": "0",
+          "verdict": "wrong answer"
+        },
+        "Sum of positives": {
+          "status": "ok",
+          "output": "-222",
+          "verdict": "pass"
+        },
+        "Ignores final element": {
+          "status": "ok",
+          "output": "-811",
+          "verdict": "wrong answer"
+        },
+        "Prefixes only": {
+          "status": "ok",
+          "output": "-811",
+          "verdict": "wrong answer"
+        }
+      },
+      "id": "T18"
+    }
+  ],
+  "counterexamples": [
+    {
+      "candidate": "Empty allowed",
+      "group": "targeted",
+      "intent": "All values are negative, so an empty answer is invalid.",
+      "original_length": 3,
+      "original_input": [
+        -4,
+        -2,
+        -9
+      ],
+      "input": [
+        -1
+      ],
+      "probes": 3,
+      "expected": "-1",
+      "actual": "0"
+    },
+    {
+      "candidate": "Sum of positives",
+      "group": "targeted",
+      "intent": "Positive values separated by a costly valley cannot be added together.",
+      "original_length": 3,
+      "original_input": [
+        3,
+        -7,
+        4
+      ],
+      "input": [
+        3,
+        -7,
+        4
+      ],
+      "probes": 8,
+      "expected": "4",
+      "actual": "7"
+    },
+    {
+      "candidate": "Ignores final element",
+      "group": "targeted",
+      "intent": "Positive values separated by a costly valley cannot be added together.",
+      "original_length": 3,
+      "original_input": [
+        3,
+        -7,
+        4
+      ],
+      "input": [
+        -7,
+        4
+      ],
+      "probes": 8,
+      "expected": "4",
+      "actual": "-7"
+    },
+    {
+      "candidate": "Prefixes only",
+      "group": "targeted",
+      "intent": "All values are negative, so an empty answer is invalid.",
+      "original_length": 3,
+      "original_input": [
+        -4,
+        -2,
+        -9
+      ],
+      "input": [
+        -4,
+        -2
+      ],
+      "probes": 8,
+      "expected": "-2",
+      "actual": "-4"
+    }
+  ],
+  "unverified_cases": 0,
+  "survivors": [],
+  "elapsed_ms": 1,
+  "problem": "Maximum non-empty subarray sum",
+  "generated": "2026-12-12T16:44:29+05:30",
+  "commit": "b40b86935a34046e8812edb5990dc267cb5b021d",
+  "suites": {
+    "original": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "improved": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12"
+    ]
+  }
+}
