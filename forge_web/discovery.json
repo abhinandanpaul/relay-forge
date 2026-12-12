@@ -1,0 +1,159 @@
+{
+  "format": "forge-discovery/1",
+  "problem": "Given a non-empty integer array, return the largest sum of any non-empty contiguous subarray.",
+  "oracle_domain": {
+    "min_n": 1,
+    "max_n": 4,
+    "values": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ]
+  },
+  "models": [
+    {
+      "role": "Candidate generation",
+      "class": "local",
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+    },
+    {
+      "role": "Targeted test generation",
+      "class": "local",
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+    },
+    {
+      "role": "Empty-subarray candidate retry",
+      "class": "local",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:3b"
+    },
+    {
+      "role": "Empty-subarray targeted test",
+      "class": "local",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:3b"
+    }
+  ],
+  "accepted": [
+    {
+      "category": "empty",
+      "misconception": "Incorrectly allows an empty subarray.",
+      "source": "def solve(a):\n    run = best = a[0]\n    for x in a[1:]:\n        run = max(x, run + x)\n        best = max(best, run)\n    return max(0, best)",
+      "samples_passed": 6,
+      "small_inputs_checked": 780,
+      "witness": {
+        "input": [
+          -2
+        ],
+        "expected": -2,
+        "actual": 0
+      },
+      "tests_checked": 1,
+      "tests": [
+        {
+          "input": [
+            -1,
+            -2,
+            -3
+          ],
+          "expected": -1,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "category": "contiguity",
+      "misconception": "Combines separated positive values without respecting contiguity.",
+      "source": "def solve(a):\n    pos_sum = 0\n    found_positive = False\n    for x in a:\n        if x > 0:\n            pos_sum += x\n            found_positive = True\n        else:\n            pos_sum += 0\n    if not found_positive:\n        best = max(a)\n    else:\n        best = pos_sum\n    return best\n",
+      "samples_passed": 6,
+      "small_inputs_checked": 780,
+      "witness": {
+        "input": [
+          1,
+          -2,
+          1
+        ],
+        "expected": 1,
+        "actual": 2
+      },
+      "tests_checked": 1,
+      "tests": [
+        {
+          "input": [
+            1,
+            -2,
+            5
+          ],
+          "expected": 5,
+          "actual": 6
+        }
+      ]
+    },
+    {
+      "category": "prefix",
+      "misconception": "Considers only prefixes beginning at index zero.",
+      "source": "def solve(a):\n    current_prefix = 0\n    best = a[0]\n    for x in a:\n        current_prefix += x\n        if current_prefix > best:\n            best = current_prefix\n    return best\n",
+      "samples_passed": 6,
+      "small_inputs_checked": 780,
+      "witness": {
+        "input": [
+          -2,
+          -1
+        ],
+        "expected": -1,
+        "actual": -2
+      },
+      "tests_checked": 1,
+      "tests": [
+        {
+          "input": [
+            -2,
+            3,
+            -1
+          ],
+          "expected": 3,
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "category": "length",
+      "misconception": "Only considers subarrays of length at most three, including shorter subarrays.",
+      "source": "def solve(a):\n    max_sum = -float('inf')\n    n = len(a)\n    for start in range(n):\n        for end in range(start + 1, min(n, start + 3) + 1):\n            current_sum = sum(a[start:end])\n            if current_sum > max_sum:\n                max_sum = current_sum\n    return max_sum\n",
+      "samples_passed": 6,
+      "small_inputs_checked": 780,
+      "witness": {
+        "input": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "expected": 2,
+        "actual": 1
+      },
+      "tests_checked": 1,
+      "tests": [
+        {
+          "input": [
+            5,
+            1,
+            1,
+            1
+          ],
+          "expected": 8,
+          "actual": 7
+        }
+      ]
+    }
+  ],
+  "discarded": [],
+  "judge": {
+    "image": "python:3.12-slim",
+    "draft_sha256": "287b6fa0de808d37e3d90fbdbe2e02e2e53ee418812ba625bc0464acd34b195c"
+  }
+}

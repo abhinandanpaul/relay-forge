@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay Forge</title>
+  <link rel="stylesheet" href="/assets/forge.css">
+  <script defer src="/assets/forge.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">F</span>Relay Forge</a>
+    <a href="#run">Run workspace</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Adversarial test design</h1>
+      <p>Compare your reference and candidate solutions on the same inputs. Find which tests catch mistakes before a problem goes live.</p>
+    </section>
+    <div class="workspace" id="run">
+      <section class="panel" aria-labelledby="project-title">
+        <h2 id="project-title">Project setup</h2>
+      <form id="forge-form">
+        <div class="forge-options">
+          <label>Project<select id="forge-project"><option value="example">Maximum subarray example</option><option value="custom">Custom Python project</option><option value="discovery">AI discovery · verified cache</option></select></label>
+          <label id="forge-design-option">Test design<select id="forge-models"><option value="off">Offline · built-in tests</option><option value="relay">External Relay router</option></select></label>
+          <label id="forge-seed-option">Random seed<input id="forge-seed" type="number" min="0" max="4294967295" value="42" required></label>
+        </div>
+        <p id="forge-cache-note" class="form-note" hidden>Review model-generated candidates and tests from a recorded offline judge run.</p>
+        <p id="forge-pool-note" class="form-note" hidden>An optional local Relay router receives the problem description, limits and reference code. Relay controls which providers can receive them.</p>
+        <div id="forge-custom-fields" hidden>
+          <p class="form-note">Custom runs require a local Linux Docker engine and the locally cached <code>python:3.12-slim</code> image. Programs read n and then n integers on stdin. Output uses whitespace-separated tokens.</p>
+          <label>Problem description<textarea id="forge-problem" maxlength="5000" rows="3"></textarea></label>
+          <div class="forge-options forge-limits">
+            <label>Minimum n<input id="forge-min_n" type="number" value="1"></label>
+            <label>Maximum n<input id="forge-max_n" type="number" value="100"></label>
+            <label>Minimum value<input id="forge-min_value" type="number" value="-100"></label>
+            <label>Maximum value<input id="forge-max_value" type="number" value="100"></label>
+          </div>
+          <label>Reference Python<textarea id="forge-reference" maxlength="12000" rows="5" spellcheck="false"></textarea></label>
+          <label>Candidate 1 Python<textarea id="forge-candidate-1" maxlength="12000" rows="4" spellcheck="false"></textarea></label>
+          <details><summary>Additional candidates</summary>
+            <label>Candidate 2 Python<textarea id="forge-candidate-2" maxlength="12000" rows="3" spellcheck="false"></textarea></label>
+            <label>Candidate 3 Python<textarea id="forge-candidate-3" maxlength="12000" rows="3" spellcheck="false"></textarea></label>
+          </details>
+          <label>Existing test inputs as JSON<textarea id="forge-samples" rows="2" placeholder="[[1, 2, 3], [-2, 5]]" spellcheck="false"></textarea></label>
+        </div>
+        <label class="forge-check" id="forge-stress-option"><input type="checkbox" id="forge-stress"> Include a maximum-length stress case</label>
+        <div class="forge-actions">
+          <button type="submit" id="forge-run" class="quiet">Run verification</button>
+          <button type="button" id="forge-export" class="quiet" disabled>Export JSON report</button>
+        </div>
+      </form>
+      </section>
+      <section class="panel evidence" aria-labelledby="results-title">
+        <h2 id="results-title">Verification results</h2>
+        <p id="forge-status" role="status"></p>
+        <p id="forge-empty">Run the maximum subarray example to see candidate verdicts and reproducible counterexamples.</p>
+        <div id="forge-results"></div>
+      </section>
+    </div>
+  </main>
+  <footer>Relay Forge · HOLOCRON Problem Statement 4</footer>
+</body>
+</html>
